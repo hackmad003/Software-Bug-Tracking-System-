@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Bug Report{% endblock %}
+
+{% block content %}
+<h2>Project Bug Report</h2>
+<p>Projects containing more than five bugs.</p>
+
+{% if rows %}
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Project ID</th>
+                <th>Project Name</th>
+                <th>Bug Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.project_id }}</td>
+                <td>{{ row.name }}</td>
+                <td>{{ row.bug_count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p>No projects have more than five bugs.</p>
+{% endif %}
+{% endblock %}
