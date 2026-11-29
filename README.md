@@ -24,10 +24,42 @@ The web app has four pages, each reading from or writing to MySQL live:
 - **uv**, the Python package manager. Install it once:
   - Windows (PowerShell): `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"`
   - macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
-- Python 3.12 or newer (uv downloads it automatically if missing)
+- Python 3.13 or newer (uv downloads it automatically if missing)
 
 ## Setup and run
-TBD
+
+1. Clone the repository and install the dependencies:
+
+   ```bash
+   git clone https://github.com/hackmad003/Software-Bug-Tracking-System-.git
+   cd Software-Bug-Tracking-System-
+   uv sync
+   ```
+
+2. Create the configuration file, then edit `.env` with your MySQL login (`DB_USER` and `DB_PASSWORD`). `.env` is gitignored; do not commit it.
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   On Windows PowerShell or Command Prompt, use `copy .env.example .env`.
+
+3. Load the database. This drops and recreates `bug_tracker`.
+
+   ```bash
+   mysql -u root -p < checkpoints/D3/schema.sql
+   mysql -u root -p < checkpoints/D3/data.sql
+   ```
+
+   PowerShell does not support `<`, so run these two commands from Command Prompt on Windows.
+
+4. Start the app and open http://127.0.0.1:5000. Press Ctrl+C to stop it.
+
+   ```bash
+   uv run python backend/app.py
+   ```
+
+To see a database error on the insert form, submit a bug with project ID `999`.
 
 
 ## Project Structure
@@ -38,6 +70,7 @@ Software-Bug-Tracking-System-/
 ├── uv.lock
 ├── .python-version
 ├── .gitignore
+├── .env.example
 ├── CLAUDE.md
 ├── backend/
 │   ├── app.py
