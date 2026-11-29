@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}New Bug{% endblock %}
+
+{% block content %}
+<h2>Report a New Bug</h2>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+{% if success %}
+<p class="success">{{ success }}</p>
+{% endif %}
+
+<form action="/new_bug" method="post">
+    <label for="project_id">Project ID</label>
+    <input type="number" id="project_id"
+           name="project_id" required>
+
+    <label for="title">Bug Title</label>
+    <input type="text" id="title" name="title"
+           maxlength="200" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description"
+              rows="4" cols="40"></textarea>
+
+    <label for="severity">Severity</label>
+    <select id="severity" name="severity" required>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+        <option value="Critical">Critical</option>
+    </select>
+
+    <label for="status">Status</label>
+    <select id="status" name="status" required>
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+    </select>
+
+    <div><button type="submit">Add Bug</button></div>
+</form>
+{% endblock %}
