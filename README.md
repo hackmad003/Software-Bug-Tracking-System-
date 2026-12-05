@@ -47,8 +47,8 @@ The web app has four pages, each reading from or writing to MySQL live:
 3. Load the database. This drops and recreates `bug_tracker`.
 
    ```bash
-   mysql -u root -p < checkpoints/D3/schema.sql
-   mysql -u root -p < checkpoints/D3/data.sql
+   mysql -u root -p < schema.sql
+   mysql -u root -p < data.sql
    ```
 
    PowerShell does not support `<`, so run these two commands from Command Prompt on Windows.
@@ -71,7 +71,9 @@ Software-Bug-Tracking-System-/
 ├── .python-version
 ├── .gitignore
 ├── .env.example
-├── CLAUDE.md
+├── schema.sql
+├── data.sql
+├── queries.sql
 ├── backend/
 │   ├── app.py
 │   ├── db.py
@@ -81,28 +83,21 @@ Software-Bug-Tracking-System-/
 │       ├── search.html    2. search / filter
 │       ├── report.html    3. report (join + GROUP BY or window query)
 │       └── new_bug.html   4. insert form
-├── checkpoints/
-│   ├── D1/
-│   │   ├── D1.md
-│   │   └── D1_requirements.pdf
-│   ├── D2/
-│   │   ├── D2.pdf
-│   │   ├── D2_design_notes.md
-│   │   └── D2_er.pdf
-│   ├── D3/
-│   │   ├── D3_schema.pdf
-│   │   ├── schema.sql
-│   │   └── data.sql
-│   └── D4/
-│       ├── d4_queries-t2.md
-│       ├── d4_queries.pdf
-│       └── queries.sql
-├── docs/
-│   ├── CODING_STYLE.md
-│   ├── COMMENT_STYLE.md
-│   ├── LIBRARIES.md
-│   └── MILESTONES.md
-└── reports/
+└── docs/
+    ├── D1/
+    │   ├── D1.md
+    │   └── D1_requirements.pdf
+    ├── D2/
+    │   ├── D2.pdf
+    │   ├── D2_design_notes.md
+    │   └── D2_er.pdf
+    ├── D3/
+    │   └── D3_schema.pdf
+    ├── D4/
+    │   ├── d4_queries-t2.md
+    │   └── d4_queries.pdf
+    └── D5/
+        └── final_report.pdf
 ```
 
 | Path | Purpose |
@@ -110,14 +105,14 @@ Software-Bug-Tracking-System-/
 | `backend/app.py` | Flask routes for the four features |
 | `backend/db.py` | Connection and query helper; parameters are always passed separately from the SQL |
 | `backend/templates/` | HTML templates that Flask fills with rows from MySQL |
-| `checkpoints/D1/` | Requirements (client brief, interview, R-numbered requirements) |
-| `checkpoints/D2/` | ER design: diagram and design notes |
-| `checkpoints/D3/schema.sql` | Creates the database and all 7 tables (keys, CHECKs, ON DELETE rules, indexes) |
-| `checkpoints/D3/data.sql` | Sample data; every foreign key resolves |
-| `checkpoints/D3/D3_schema.pdf` | Table list, normalization check and diagram |
-| `checkpoints/D4/` | Queries deliverable (in progress) |
-| `docs/` | Team conventions: coding and comment style, libraries, milestones |
-| `reports/` | Generated reports |
+| `schema.sql` | Creates the database and all 7 tables (keys, CHECKs, ON DELETE rules, indexes) |
+| `data.sql` | Sample data; every foreign key resolves |
+| `queries.sql` | D4 queries |
+| `docs/D1/` | Requirements (client brief, interview, R-numbered requirements) |
+| `docs/D2/` | ER design: diagram and design notes |
+| `docs/D3/D3_schema.pdf` | Table list, normalization check and diagram |
+| `docs/D4/` | Queries deliverable |
+| `docs/D5/final_report.pdf` | Final report |
 
 ## Database overview
 
@@ -128,13 +123,13 @@ Seven tables: `project`, `developer`, `bug`, `release`, `comment`, `bug_tag` and
 - Every bug belongs to exactly one project; every comment has exactly one bug and one author; every release belongs to one project, and a version number is unique only within its project.
 - `severity` is one of Low, Medium, High, Critical. `status` is one of Open, In Progress, Resolved. `role` is one of Owner, Reviewer, Tester.
 
-The full table list, normalization check and diagram are in `docs/D3_schema.pdf`.
+The full table list, normalization check and diagram are in `docs/D3/D3_schema.pdf`.
 
 **Note for writing SQL:** `release` is a reserved word in MySQL 8, so always write it with backticks: `` `release` ``.
 
 ## Database Schema
 
-Defined in `checkpoints/D3/schema.sql` (MySQL 8.0.16+, InnoDB, `utf8mb4`). Running it drops and recreates the `bug_tracker` database. Seven tables: five entity sets, plus one table for the multivalued attribute (`bug_tag`) and one for the M:N relationship (`assignment`).
+Defined in `schema.sql` (MySQL 8.0.16+, InnoDB, `utf8mb4`). Running it drops and recreates the `bug_tracker` database. Seven tables: five entity sets, plus one table for the multivalued attribute (`bug_tag`) and one for the M:N relationship (`assignment`).
 
 PK = primary key, FK = foreign key, UQ = unique.
 
